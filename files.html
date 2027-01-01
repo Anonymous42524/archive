@@ -1,14 +1,16 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>*{box-sizing:border-box}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GB Archive</title>
-<link rel="icon" href="https://graham.dpdns.org/icon.png?v=2" type="image/png">
 
-<style>
-    :root {
+    <title>GB Archive</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://graham.dpdns.org/icon.png">
+
+    <style>
+        :root {
             --primary: #0e1b30;
             --blue: #193b68;
             --blue-hover: #28558a;
@@ -115,8 +117,8 @@
 
             <div class="file-buttons">
 
-                <a href="#"
-                   onclick="downloadFile(event, 'brown-files.docx', 'brown-files.docx')">
+                <a href="/brown-files.docx"
+                   download="brown-files.docx">
                     Download
                 </a>
 
@@ -133,49 +135,5 @@
 
     </div>
 
-    <script>
-        async function downloadFile(event, url, filename) {
-            event.preventDefault();
-
-            const button = event.currentTarget;
-            const originalText = button.textContent;
-
-            button.textContent = "Downloading...";
-            button.style.pointerEvents = "none";
-
-            try {
-                const response = await fetch(url);
-
-                if (!response.ok) {
-                    throw new Error("Download failed");
-                }
-
-                const blob = await response.blob();
-                const blobUrl = URL.createObjectURL(blob);
-
-                const link = document.createElement("a");
-                link.href = blobUrl;
-                link.download = filename;
-
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-
-                setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
-
-                button.textContent = "Downloaded!";
-            } catch (error) {
-                console.error(error);
-                button.textContent = "Download Failed";
-                alert("Could not download the file. The server may not allow cross-origin downloads.");
-            }
-
-            setTimeout(() => {
-                button.textContent = originalText;
-                button.style.pointerEvents = "auto";
-            }, 2000);
-        }
-    </script>
-
 </body>
-</html><script>try{}catch(e){document.body.innerHTML+='<div style="color:red;background:#ffe6e6;padding:10px;margin-top:20px;border-radius:4px;border:1px solid red;"><strong>Runtime Error:</strong> '+e.message+'</div>'}</script></body></html>
+</html>
